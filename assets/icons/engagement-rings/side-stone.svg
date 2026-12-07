@@ -1,0 +1,54 @@
+<svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.833333" y="-0.833333" width="4.33333" height="6.33333" rx="0.833333" transform="matrix(1 0 0 -1 4.96705e-08 36.3333)" stroke="black" stroke-width="1.66667"/>
+<circle cx="12" cy="12" r="11.1667" transform="matrix(1 0 0 -1 22.002 46.001)" stroke="black" stroke-width="1.66667"/>
+<path d="M34.002 40.1689C37.4077 40.1689 40.1689 37.4077 40.1689 34.002C40.1689 30.5962 37.4077 27.835 34.002 27.835C30.5962 27.835 27.835 30.5962 27.835 34.002C27.835 37.4077 30.5962 40.1689 34.002 40.1689Z" stroke="black" stroke-width="1.66667"/>
+<path d="M33.998 27.3315V22.3315" stroke="black" stroke-width="1.66667"/>
+<path d="M27.002 33.9998H22.002" stroke="black" stroke-width="1.66667"/>
+<path d="M38.666 29.001L42.2015 25.4654" stroke="black" stroke-width="1.66667"/>
+<path d="M25.666 42.3374L29.2015 38.8019" stroke="black" stroke-width="1.66667"/>
+<path d="M29.2012 29.3347L25.6656 25.7992" stroke="black" stroke-width="1.66667"/>
+<path d="M42.2012 42.3374L38.6656 38.8019" stroke="black" stroke-width="1.66667"/>
+<path d="M40.668 34H45.668" stroke="black" stroke-width="1.66667"/>
+<path d="M33.998 45.667V40.667" stroke="black" stroke-width="1.66667"/>
+<circle cx="5" cy="5" r="4.40476" transform="matrix(1 0 0 -1 13.0957 39)" stroke="black" stroke-width="1.19048"/>
+<path d="M18.0977 36.5C19.4782 36.4998 20.5977 35.3806 20.5977 34C20.5974 32.6197 19.478 31.5003 18.0977 31.5C16.7171 31.5 15.5979 32.6195 15.5977 34C15.5977 35.3807 16.7169 36.5 18.0977 36.5Z" stroke="black" stroke-width="1.19048"/>
+<path d="M18.3379 31.1387V29.2339" stroke="black" stroke-width="1.19048"/>
+<path d="M15.2422 34H13.3374" stroke="black" stroke-width="1.19048"/>
+<path d="M20.0449 31.9199L21.5181 30.4468" stroke="black" stroke-width="1.19048"/>
+<path d="M14.627 37.4668L16.1001 35.9937" stroke="black" stroke-width="1.19048"/>
+<path d="M16.1016 32.0566L14.6284 30.5835" stroke="black" stroke-width="1.19048"/>
+<path d="M21.5156 37.4668L20.0425 35.9937" stroke="black" stroke-width="1.19048"/>
+<path d="M20.9551 34H22.8598" stroke="black" stroke-width="1.19048"/>
+<path d="M18.3379 38.7656V36.8609" stroke="black" stroke-width="1.19048"/>
+<circle cx="4" cy="4" r="3.52381" transform="matrix(1 0 0 -1 6 38)" stroke="black" stroke-width="0.952381"/>
+<path d="M10.002 35.9966C11.1064 35.9964 12.002 35.101 12.002 33.9966C12.0018 32.8923 11.1062 31.9968 10.002 31.9966C8.89751 31.9966 8.00215 32.8922 8.00195 33.9966C8.00195 35.1012 8.89738 35.9966 10.002 35.9966Z" stroke="black" stroke-width="0.952381"/>
+<path d="M10.1934 31.7144V30.1905" stroke="black" stroke-width="0.952381"/>
+<path d="M7.7168 34H6.19299" stroke="black" stroke-width="0.952381"/>
+<path d="M11.5586 32.3347L12.7371 31.1562" stroke="black" stroke-width="0.95238"/>
+<path d="M7.22461 36.7769L8.40312 35.5983" stroke="black" stroke-width="0.952381"/>
+<path d="M8.4043 32.4419L7.22579 31.2634" stroke="black" stroke-width="0.952381"/>
+<path d="M12.7363 36.7769L11.5578 35.5983" stroke="black" stroke-width="0.95238"/>
+<path d="M12.2871 34H13.8109" stroke="black" stroke-width="0.952381"/>
+<path d="M10.1934 37.8125V36.2887" stroke="black" stroke-width="0.952381"/>
+<rect x="67.1667" y="37.1667" width="4.33333" height="6.33333" rx="0.833333" transform="rotate(180 67.1667 37.1667)" stroke="black" stroke-width="1.66667"/>
+<circle cx="50" cy="34" r="4.40476" transform="rotate(180 50 34)" stroke="black" stroke-width="1.19048"/>
+<path d="M49.998 36.5C48.6175 36.4998 47.498 35.3806 47.498 34C47.4983 32.6197 48.6177 31.5003 49.998 31.5C51.3786 31.5 52.4978 32.6195 52.498 34C52.498 35.3807 51.3788 36.5 49.998 36.5Z" stroke="black" stroke-width="1.19048"/>
+<path d="M49.7578 31.1387V29.2339" stroke="black" stroke-width="1.19048"/>
+<path d="M52.8535 34H54.7583" stroke="black" stroke-width="1.19048"/>
+<path d="M48.0508 31.9199L46.5776 30.4468" stroke="black" stroke-width="1.19048"/>
+<path d="M53.4688 37.4668L51.9956 35.9937" stroke="black" stroke-width="1.19048"/>
+<path d="M51.9941 32.0566L53.4673 30.5835" stroke="black" stroke-width="1.19048"/>
+<path d="M46.5801 37.4668L48.0532 35.9937" stroke="black" stroke-width="1.19048"/>
+<path d="M47.1406 34H45.2359" stroke="black" stroke-width="1.19048"/>
+<path d="M49.7578 38.7656V36.8609" stroke="black" stroke-width="1.19048"/>
+<circle cx="58" cy="34" r="3.52381" transform="rotate(180 58 34)" stroke="black" stroke-width="0.952381"/>
+<path d="M57.998 35.9966C56.8936 35.9964 55.998 35.101 55.998 33.9966C55.9982 32.8923 56.8938 31.9968 57.998 31.9966C59.1025 31.9966 59.9978 32.8922 59.998 33.9966C59.998 35.1012 59.1026 35.9966 57.998 35.9966Z" stroke="black" stroke-width="0.952381"/>
+<path d="M57.8066 31.7144V30.1905" stroke="black" stroke-width="0.952381"/>
+<path d="M60.2832 34H61.807" stroke="black" stroke-width="0.952381"/>
+<path d="M56.4414 32.3347L55.2629 31.1562" stroke="black" stroke-width="0.95238"/>
+<path d="M60.7754 36.7769L59.5969 35.5983" stroke="black" stroke-width="0.952381"/>
+<path d="M59.5957 32.4419L60.7742 31.2634" stroke="black" stroke-width="0.952381"/>
+<path d="M55.2637 36.7769L56.4422 35.5983" stroke="black" stroke-width="0.95238"/>
+<path d="M55.7129 34H54.1891" stroke="black" stroke-width="0.952381"/>
+<path d="M57.8066 37.8125V36.2887" stroke="black" stroke-width="0.952381"/>
+</svg>

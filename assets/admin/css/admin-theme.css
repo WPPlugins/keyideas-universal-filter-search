@@ -1,0 +1,1171 @@
+/*
+ * App shell theme. Loads after admin.css.
+ * Shared plugin header with section tabs, the Overview page, breadcrumbs,
+ * sticky save bars and the unsaved-changes dialog. Styling only: no form markup depends on it.
+ */
+
+#wpbody-content:has(.kufs-app) {
+	background: transparent;
+}
+
+/* =========================================================
+   Page switches: no white flash between plugin pages.
+   Only pages that load this file opt in, so other admin screens are unchanged.
+   ========================================================= */
+@view-transition {
+	navigation: auto;
+}
+
+#adminmenuwrap {
+	view-transition-name: kufs-wp-menu;
+}
+
+#wpadminbar {
+	view-transition-name: kufs-wp-bar;
+}
+
+.kufs-app-header {
+	view-transition-name: kufs-app-header;
+}
+
+::view-transition-group(*) {
+	animation-duration: .15s;
+}
+
+::view-transition-old(kufs-app-header),
+::view-transition-new(kufs-app-header),
+::view-transition-old(kufs-wp-menu),
+::view-transition-new(kufs-wp-menu),
+::view-transition-old(kufs-wp-bar),
+::view-transition-new(kufs-wp-bar) {
+	animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}
+
+/* Instant feedback after a tab click while the next page loads */
+.kufs-app-header::after {
+	content: "";
+	display: block;
+	height: 3px;
+	margin-top: -3px;
+	border-radius: 0 0 16px 16px;
+	background: linear-gradient(90deg, transparent, #7c5cff, transparent) 0 0 / 40% 100% no-repeat;
+	opacity: 0;
+}
+
+body.kufs-is-navigating .kufs-app-header::after {
+	opacity: 1;
+	animation: kufs-nav-progress 1s linear infinite;
+}
+
+body.kufs-is-navigating .kufs-app > .wrap {
+	opacity: .55;
+	pointer-events: none;
+	transition: opacity .12s ease;
+}
+
+@keyframes kufs-nav-progress {
+	from {
+		background-position: -40% 0;
+	}
+
+	to {
+		background-position: 140% 0;
+	}
+}
+
+.kufs-app {
+	--kufs-t-ink: #303030;
+	--kufs-t-ink-strong: #1a1a1a;
+	--kufs-t-text: #4a4a4a;
+	--kufs-t-muted: #5c5c5c;
+	--kufs-t-line: #e3e3e3;
+	--kufs-t-border: #d4d4d4;
+	--kufs-t-panel: #f7f7f7;
+	--kufs-t-radius: 14px;
+
+	max-width: 1280px;
+	margin: 16px 20px 0 2px;
+	color: var(--kufs-t-ink);
+}
+
+.kufs-app > .wrap {
+	margin: 0;
+}
+
+.kufs-app *,
+.kufs-app *::before,
+.kufs-app *::after {
+	box-sizing: border-box;
+}
+
+/* =========================================================
+   Header strip
+   ========================================================= */
+.kufs-app-header {
+	margin-bottom: 8px;
+}
+
+.kufs-app-header__brand {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+	padding: 16px 22px;
+	border-radius: 16px 16px 0 0;
+	background: radial-gradient(120% 140% at 0% 0%, rgba(108, 92, 231, .35) 0%, transparent 60%), linear-gradient(135deg, #1d1838 0%, #2c2553 100%);
+	color: #d9d6ee;
+}
+
+.kufs-app-header__brand:only-child {
+	border-radius: 16px;
+}
+
+.kufs-app-header__icon {
+	display: block;
+	flex: 0 0 48px;
+	width: 48px;
+	height: 48px;
+	border-radius: 12px;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
+}
+
+.kufs-app-header__title {
+	flex: 1 1 240px;
+	min-width: 0;
+}
+
+.kufs-app-header__name-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.kufs-app-header__name {
+	margin: 0;
+	color: #fff;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.kufs-app-header__version {
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .14);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.kufs-app-header__tagline {
+	margin: 2px 0 0;
+	color: #d9d6ee;
+	font-size: 12px;
+}
+
+.kufs-app-header__links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.kufs-app-header__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 0 12px;
+	border: 1px solid rgba(255, 255, 255, .3);
+	border-radius: 8px;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.kufs-app-header__link:hover,
+.kufs-app-header__link:focus {
+	border-color: #fff;
+	background: rgba(255, 255, 255, .1);
+	color: #fff;
+}
+
+.kufs-app-header__plan {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 0 12px;
+	border-radius: 999px;
+	background: #fff;
+	color: #11795a;
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+a.kufs-app-header__plan:hover,
+a.kufs-app-header__plan:focus {
+	color: #0b6b47;
+	box-shadow: 0 0 0 2px rgba(255, 255, 255, .5);
+}
+
+.kufs-app-header__plan-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #11a36b;
+}
+
+.kufs-app-header a:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* =========================================================
+   Section tabs
+   ========================================================= */
+.kufs-app-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 0 14px;
+	border: 1px solid var(--kufs-t-border);
+	border-top: 0;
+	border-radius: 0 0 16px 16px;
+	background: #fff;
+}
+
+.kufs-app-tabs__tab {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 14px;
+	border-bottom: 2px solid transparent;
+	color: var(--kufs-t-muted);
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.kufs-app-tabs__tab:hover,
+.kufs-app-tabs__tab:focus {
+	color: var(--kufs-t-ink);
+	border-bottom-color: var(--kufs-t-border);
+	box-shadow: none;
+}
+
+.kufs-app-tabs__tab.is-active {
+	border-bottom-color: var(--kufs-t-ink);
+	color: var(--kufs-t-ink);
+	font-weight: 600;
+}
+
+.kufs-app-tabs__tab:focus-visible {
+	outline: 2px solid var(--kufs-t-ink);
+	outline-offset: -2px;
+}
+
+/* =========================================================
+   Page heading (the plugin name now lives in the header)
+   ========================================================= */
+.kufs-app .kufs-page-heading {
+	flex-wrap: wrap;
+	margin: 20px 0 16px;
+}
+
+.kufs-app .kufs-page-heading h1 {
+	font-size: 22px;
+	font-weight: 600;
+	color: var(--kufs-t-ink);
+}
+
+.kufs-app .kufs-page-heading p {
+	margin-top: 4px;
+	color: var(--kufs-t-muted);
+	font-size: 13px;
+}
+
+/* =========================================================
+   Form controls: a sensible width instead of stretching across wide columns.
+   Only a maximum: in narrow grid cells they still fill the cell as before.
+   Storefront previews keep their own sizes.
+   ========================================================= */
+.kufs-app :is(
+	select,
+	input[type="text"],
+	input[type="email"],
+	input[type="url"],
+	input[type="search"],
+	input[type="password"],
+	input[type="tel"],
+	input:not([type])
+):not(:where(
+	.kufs-search-preview *,
+	.kufs-sidebar-preview *,
+	[data-kufs-preview-stage] *,
+	[data-kufs-preview-input],
+	.kufs-shortcode *
+)) {
+	max-width: 400px;
+}
+
+.kufs-app input[type="number"]:not(:where(.kufs-search-preview *, .kufs-sidebar-preview *, [data-kufs-preview-stage] *)) {
+	max-width: 200px;
+}
+
+/* One look for every text box, select and dropdown button. ".kufs-app.kufs-app" outranks per-screen rules in admin.css. */
+.kufs-app.kufs-app :is(
+	select,
+	input[type="text"],
+	input[type="email"],
+	input[type="url"],
+	input[type="search"],
+	input[type="password"],
+	input[type="tel"],
+	input[type="number"],
+	input:not([type]),
+	.kufs-multiselect__button
+):not(:where(
+	.kufs-search-preview *,
+	.kufs-sidebar-preview *,
+	[data-kufs-preview-stage] *,
+	[data-kufs-preview-input],
+	.kufs-shortcode *
+)) {
+	min-height: 36px;
+	padding: 0 10px;
+	border: 1px solid var(--kufs-t-border);
+	border-radius: 8px;
+	background-color: #fff;
+	box-shadow: none;
+	color: var(--kufs-t-ink);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.kufs-app.kufs-app select:not(:where(.kufs-search-preview *, .kufs-sidebar-preview *, [data-kufs-preview-stage] *)) {
+	padding-right: 28px;
+}
+
+.kufs-app.kufs-app :is(
+	select,
+	input[type="text"],
+	input[type="email"],
+	input[type="url"],
+	input[type="search"],
+	input[type="password"],
+	input[type="tel"],
+	input[type="number"],
+	input:not([type]),
+	.kufs-multiselect__button
+):not(:where(.kufs-search-preview *, .kufs-sidebar-preview *, [data-kufs-preview-stage] *, [data-kufs-preview-input], .kufs-shortcode *)):is(:hover, :focus, [aria-expanded="true"]) {
+	border-color: var(--kufs-t-ink);
+}
+
+.kufs-app.kufs-app :is(
+	select,
+	input[type="text"],
+	input[type="email"],
+	input[type="url"],
+	input[type="search"],
+	input[type="password"],
+	input[type="tel"],
+	input[type="number"],
+	input:not([type]),
+	.kufs-multiselect__button
+):not(:where(.kufs-search-preview *, .kufs-sidebar-preview *, [data-kufs-preview-stage] *, [data-kufs-preview-input], .kufs-shortcode *)):is(:focus, [aria-expanded="true"]) {
+	outline: none;
+	box-shadow: 0 0 0 1px var(--kufs-t-ink);
+}
+
+.kufs-app.kufs-app :is(select, input:not([type="checkbox"], [type="radio"])):disabled {
+	background-color: var(--kufs-t-panel);
+	color: var(--kufs-t-muted);
+}
+
+.kufs-app.kufs-app .is-invalid :is(select, input) {
+	border-color: #f1aeb5;
+}
+
+.kufs-app textarea:not(:where(.kufs-search-preview *, .kufs-sidebar-preview *, [data-kufs-preview-stage] *)) {
+	max-width: 680px;
+}
+
+/* =========================================================
+   Breadcrumbs and Back
+   ========================================================= */
+.kufs-crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-top: 18px;
+}
+
+.kufs-crumbs__back {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
+	padding: 0 12px;
+	border: 1px solid var(--kufs-t-border);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--kufs-t-ink);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.kufs-crumbs__back:hover,
+.kufs-crumbs__back:focus {
+	border-color: var(--kufs-t-ink);
+	color: var(--kufs-t-ink);
+}
+
+.kufs-crumbs__trail {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	color: var(--kufs-t-muted);
+	font-size: 13px;
+}
+
+.kufs-crumbs__trail a {
+	color: var(--kufs-t-muted);
+}
+
+.kufs-crumbs__trail a:hover,
+.kufs-crumbs__trail a:focus {
+	color: var(--kufs-t-ink);
+}
+
+.kufs-crumbs__trail [aria-current="page"] {
+	color: var(--kufs-t-ink);
+	font-weight: 500;
+}
+
+.kufs-crumbs + .kufs-page-heading {
+	margin-top: 12px;
+}
+
+/* =========================================================
+   Sticky save bar on editors, with the unsaved flag
+   ========================================================= */
+.kufs-app .kufs-filter-sets-form-actions {
+	position: sticky;
+	bottom: 0;
+	z-index: 20;
+	align-items: center;
+	margin-top: 20px;
+	padding: 12px 16px;
+	border: 1px solid var(--kufs-t-border);
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 -6px 18px rgba(0, 0, 0, .06);
+}
+
+.kufs-app .kufs-is-dirty .kufs-filter-sets-form-actions {
+	border-color: var(--kufs-t-ink);
+}
+
+.kufs-unsaved-flag {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-right: auto;
+	color: var(--kufs-t-ink);
+	font-weight: 500;
+}
+
+.kufs-unsaved-flag::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #d97706;
+}
+
+/* =========================================================
+   Unsaved-changes dialog
+   ========================================================= */
+.kufs-leave-dialog[hidden] {
+	display: none;
+}
+
+.kufs-leave-dialog {
+	position: fixed;
+	inset: 0;
+	z-index: 100100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+
+.kufs-leave-dialog__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(20, 20, 20, .45);
+}
+
+.kufs-leave-dialog__box {
+	position: relative;
+	width: 100%;
+	max-width: 480px;
+	padding: 26px;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+	color: #303030;
+}
+
+.kufs-leave-dialog__box h2 {
+	margin: 0 0 10px;
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.kufs-leave-dialog__box p {
+	margin: 0;
+	color: #4a4a4a;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.kufs-leave-dialog__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 22px;
+}
+
+.kufs-leave-dialog .kufs-leave-dialog__discard {
+	border-color: #f0c4c0;
+	color: #b42318;
+}
+
+body.kufs-leave-dialog-open {
+	overflow: hidden;
+}
+
+/* =========================================================
+   Overview
+   ========================================================= */
+.kufs-ov-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 16px;
+	margin-bottom: 20px;
+}
+
+.kufs-ov-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 18px 20px;
+	border: 1px solid var(--kufs-t-border);
+	border-radius: 12px;
+	background: #fff;
+	color: var(--kufs-t-ink);
+	text-decoration: none;
+}
+
+.kufs-ov-tile:hover,
+.kufs-ov-tile:focus {
+	border-color: var(--kufs-t-ink);
+	color: var(--kufs-t-ink);
+	box-shadow: none;
+}
+
+.kufs-ov-tile__label {
+	color: var(--kufs-t-muted);
+	font-size: 13px;
+}
+
+.kufs-ov-tile__value {
+	font-size: 26px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.kufs-ov-tile__value small {
+	margin-left: 4px;
+	color: var(--kufs-t-muted);
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.kufs-ov-tile__link {
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.kufs-ov-card {
+	margin-bottom: 20px;
+	padding: 22px 20px 20px;
+	border: 1px solid var(--kufs-t-border);
+	border-radius: var(--kufs-t-radius);
+	background: #fff;
+}
+
+.kufs-ov-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.kufs-ov-card__head a {
+	color: var(--kufs-t-ink);
+	font-weight: 500;
+}
+
+.kufs-ov-card__title {
+	margin: 0;
+	color: var(--kufs-t-ink);
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.kufs-ov-card__desc {
+	margin: 0 0 20px;
+	color: var(--kufs-t-text);
+	font-size: 13px;
+}
+
+/* Setup Guide */
+.kufs-ov-guide__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.kufs-ov-guide__count {
+	font-weight: 500;
+}
+
+.kufs-ov-progress {
+	height: 6px;
+	margin-bottom: 10px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: #ececec;
+}
+
+.kufs-ov-progress span {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: var(--kufs-t-ink);
+}
+
+.kufs-ov-steps {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kufs-ov-step {
+	margin: 0;
+	border: 1px solid var(--kufs-t-border);
+	border-radius: 12px;
+	background: var(--kufs-t-panel);
+}
+
+.kufs-ov-step__summary {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-height: 44px;
+	padding: 16px 20px;
+	cursor: pointer;
+	list-style: none;
+}
+
+.kufs-ov-step__summary::-webkit-details-marker {
+	display: none;
+}
+
+.kufs-ov-step__summary:focus-visible {
+	outline: 2px solid var(--kufs-t-ink);
+	outline-offset: -2px;
+	border-radius: 12px;
+}
+
+.kufs-ov-step__num {
+	display: inline-flex;
+	flex: 0 0 32px;
+	align-items: center;
+	justify-content: center;
+	height: 32px;
+	border: 1px solid #c8c8c8;
+	border-radius: 50%;
+	background: #fff;
+	font-weight: 600;
+}
+
+.kufs-ov-step.is-done .kufs-ov-step__num {
+	border-color: var(--kufs-t-ink);
+	background: var(--kufs-t-ink);
+	color: #fff;
+}
+
+.kufs-ov-step__title {
+	flex: 1 1 auto;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.kufs-ov-step__state {
+	color: var(--kufs-t-muted);
+	font-size: 12px;
+}
+
+.kufs-ov-step__chevron {
+	flex: 0 0 auto;
+	transition: transform .15s ease;
+}
+
+.kufs-ov-step details[open] .kufs-ov-step__chevron {
+	transform: rotate(180deg);
+}
+
+.kufs-ov-step__body {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 0 20px 20px 66px;
+}
+
+.kufs-ov-step__body > div {
+	flex: 1 1 340px;
+	max-width: 760px;
+}
+
+.kufs-ov-step__body p {
+	margin: 0 0 14px;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+/* Recent sets and quick actions */
+.kufs-ov-columns {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 20px;
+}
+
+.kufs-ov-columns > .kufs-ov-recent {
+	flex: 999 1 560px;
+	min-width: 0;
+}
+
+.kufs-ov-columns > .kufs-ov-actions {
+	flex: 1 1 280px;
+}
+
+.kufs-ov-table-wrap {
+	overflow-x: auto;
+}
+
+.kufs-ov-table {
+	width: 100%;
+	min-width: 480px;
+	border-collapse: collapse;
+}
+
+.kufs-ov-table th {
+	padding: 8px 10px;
+	border-bottom: 1px solid var(--kufs-t-line);
+	color: var(--kufs-t-muted);
+	font-size: 12px;
+	font-weight: 500;
+	text-align: left;
+}
+
+.kufs-ov-table td {
+	padding: 12px 10px;
+	border-bottom: 1px solid #efefef;
+	vertical-align: middle;
+}
+
+.kufs-ov-table tr:last-child td {
+	border-bottom: 0;
+}
+
+.kufs-ov-table__name {
+	color: var(--kufs-t-ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.kufs-ov-table__muted {
+	color: var(--kufs-t-muted);
+}
+
+.kufs-ov-table__actions {
+	text-align: right;
+}
+
+.kufs-ov-table__actions .kufs-btn-secondary {
+	padding: 5px 12px;
+	font-size: 13px;
+}
+
+.kufs-ov-badge {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: #efefef;
+	color: var(--kufs-t-text);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.kufs-ov-badge.is-active {
+	background: #d4f8e8;
+	color: #0b6b47;
+}
+
+.kufs-ov-actions__list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+.kufs-ov-actions__item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 1px solid var(--kufs-t-line);
+	border-radius: 10px;
+	background: var(--kufs-t-panel);
+	color: var(--kufs-t-ink);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.kufs-ov-actions__item:hover,
+.kufs-ov-actions__item:focus {
+	border-color: var(--kufs-t-ink);
+	color: var(--kufs-t-ink);
+	box-shadow: none;
+}
+
+/* Your plan (Overview) */
+.kufs-ov-plan {
+	margin-top: 0;
+}
+
+.kufs-ov-plan .kufs-ov-card__head {
+	margin-bottom: 12px;
+}
+
+.kufs-ov-plan__refresh {
+	padding: 6px 14px !important;
+	font-size: 13px !important;
+}
+
+.kufs-ov-plan__refresh:disabled {
+	opacity: .6;
+	cursor: progress;
+}
+
+.kufs-ov-plan__summary {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	align-items: center;
+	gap: 12px 24px;
+	padding: 14px 18px;
+	border: 1px solid var(--kufs-t-border);
+	border-radius: 12px;
+	background: var(--kufs-t-panel);
+}
+
+.kufs-ov-plan__summary.is-paid {
+	border-color: #cfc6ff;
+	background: linear-gradient(90deg, #f4f1ff 0%, #faf9ff 60%, #fff 100%);
+}
+
+.kufs-ov-plan__cell {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+}
+
+.kufs-ov-plan__cell--action {
+	align-items: flex-end;
+}
+
+.kufs-ov-plan__label {
+	color: var(--kufs-t-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+.kufs-ov-plan__name {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	color: var(--kufs-t-ink);
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.kufs-ov-plan__value {
+	color: var(--kufs-t-ink);
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.kufs-ov-plan__value small {
+	margin-left: 2px;
+	color: var(--kufs-t-muted);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.kufs-ov-plan__muted,
+.kufs-ov-plan__text {
+	color: var(--kufs-t-text);
+	font-size: 12px;
+}
+
+.kufs-ov-plan__text {
+	color: var(--kufs-t-ink);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.kufs-ov-plan__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.kufs-ov-plan__status::before {
+	content: "";
+	flex: 0 0 8px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.kufs-ov-plan__status.is-ok {
+	color: #0b6b47;
+}
+
+.kufs-ov-plan__status.is-error {
+	color: #b42318;
+}
+
+.kufs-ov-plan__link {
+	color: var(--kufs-t-ink);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* Comparison table */
+.kufs-ov-plan__compare {
+	margin-top: 18px;
+}
+
+.kufs-ov-plan__compare-title {
+	margin: 0 0 10px;
+	color: var(--kufs-t-ink);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-panel {
+	margin: 0;
+	padding: 0;
+	max-height: min(520px, 70vh);
+	overflow: auto;
+	border: 1px solid var(--kufs-t-border);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table {
+	min-width: 620px;
+	margin: 0;
+	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	box-shadow: none;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table th,
+.kufs-ov-plan .kufs-plan-comparison-table td {
+	padding: 10px 14px;
+	border-bottom: 1px solid #efefef;
+	background: #fff;
+	vertical-align: middle;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table.striped > tbody > :nth-child(odd) td {
+	background: #fff;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table thead th {
+	top: 0;
+	padding-top: 12px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--kufs-t-border);
+	background: var(--kufs-t-panel);
+	color: var(--kufs-t-ink);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .03em;
+	text-transform: uppercase;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table th:not(:first-child),
+.kufs-ov-plan .kufs-plan-comparison-table td:not(:first-child) {
+	width: 15%;
+	text-align: center;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table tbody tr:not(.kufs-plan-comparison-table__group-row):hover td {
+	background: #fafafa;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table td strong {
+	color: var(--kufs-t-ink);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table__row-description {
+	margin-top: 2px;
+	color: var(--kufs-t-muted);
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table__group-row td {
+	padding-top: 9px;
+	padding-bottom: 9px;
+	background: #f3f3f3;
+	color: var(--kufs-t-ink);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .03em;
+	text-transform: uppercase;
+}
+
+/* Marks as small round badges */
+.kufs-ov-plan .kufs-plan-comparison-table__mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	font-size: 16px;
+	line-height: 1;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table__mark--yes {
+	background: #d4f8e8;
+	color: #0b6b47;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table__mark--no {
+	background: #f1f1f1;
+	color: #9a9a9a;
+}
+
+/* Current plan column: Free is column 2, Paid is column 3 */
+.kufs-ov-plan[data-current-plan="free"] .kufs-plan-comparison-table.striped > tbody > tr > td:nth-child(2),
+.kufs-ov-plan[data-current-plan="paid"] .kufs-plan-comparison-table.striped > tbody > tr > td:nth-child(3) {
+	background: #f7f5ff;
+}
+
+.kufs-ov-plan[data-current-plan="free"] .kufs-plan-comparison-table thead th:nth-child(2),
+.kufs-ov-plan[data-current-plan="paid"] .kufs-plan-comparison-table thead th:nth-child(3) {
+	background: #ece8ff;
+	color: #3b2a8f;
+}
+
+.kufs-ov-plan .kufs-plan-comparison-table__group-row td[colspan] {
+	background: #f3f3f3;
+}
+
+@media (max-width: 782px) {
+	.kufs-app {
+		margin: 12px 10px 0 0;
+	}
+
+	.kufs-app-header__brand {
+		padding: 14px 16px;
+	}
+
+	.kufs-app-tabs {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding: 0 6px;
+	}
+
+	.kufs-app-tabs__tab {
+		flex: 0 0 auto;
+	}
+
+	.kufs-ov-step__body {
+		padding-left: 20px;
+	}
+}
+
+/* Plan page: the competitor aside was removed, so the plan cards take the full width */
+.kufs-app .kufs-plan-grid--free {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kufs-app .kufs-plan-grid--paid {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 640px) {
+	.kufs-app .kufs-plan-grid--free {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

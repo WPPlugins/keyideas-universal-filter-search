@@ -1,0 +1,21 @@
+{
+    "name": "Food diet",
+    "icons": [
+        {
+            "name": "Gluten Free",
+            "file": "gluten-free.svg"
+        },
+        {
+            "name": "Keto",
+            "file": "keto.svg"
+        },
+        {
+            "name": "Sugar Free",
+            "file": "sugar-free.svg"
+        },
+        {
+            "name": "Vegan",
+            "file": "vegan.svg"
+        }
+    ]
+}

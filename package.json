@@ -1,0 +1,13 @@
+{
+  "name": "keyideas-universal-filter-search",
+  "private": true,
+  "scripts": {
+    "build:assets": "node build-tools/build-assets.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

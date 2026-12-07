@@ -1,0 +1,21 @@
+{
+    "name": "Apparel section",
+    "icons": [
+        {
+            "name": "Kids",
+            "file": "kids.svg"
+        },
+        {
+            "name": "Men",
+            "file": "men.svg"
+        },
+        {
+            "name": "Unisex",
+            "file": "unisex.svg"
+        },
+        {
+            "name": "Women",
+            "file": "women.svg"
+        }
+    ]
+}

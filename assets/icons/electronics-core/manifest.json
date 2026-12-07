@@ -1,0 +1,29 @@
+{
+    "name": "Electronics core",
+    "icons": [
+        {
+            "name": "Battery",
+            "file": "battery.svg"
+        },
+        {
+            "name": "Processor",
+            "file": "processor.svg"
+        },
+        {
+            "name": "RAM",
+            "file": "ram.svg"
+        },
+        {
+            "name": "Screen Size",
+            "file": "screen-size.svg"
+        },
+        {
+            "name": "Storage",
+            "file": "storage.svg"
+        },
+        {
+            "name": "Warranty",
+            "file": "warranty.svg"
+        }
+    ]
+}

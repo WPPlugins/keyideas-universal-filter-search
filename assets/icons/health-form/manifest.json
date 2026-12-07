@@ -1,0 +1,21 @@
+{
+    "name": "Health form",
+    "icons": [
+        {
+            "name": "Capsule",
+            "file": "capsule.svg"
+        },
+        {
+            "name": "Liquid",
+            "file": "liquid.svg"
+        },
+        {
+            "name": "Powder",
+            "file": "powder.svg"
+        },
+        {
+            "name": "Tablet",
+            "file": "tablet.svg"
+        }
+    ]
+}

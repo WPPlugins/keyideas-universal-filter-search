@@ -1,0 +1,512 @@
+/* Smart Search box. Colours come from custom properties so themes can restyle it. */
+.kufs-ls {
+	--kufs-ls-bg: #fff;
+	--kufs-ls-text: #111827;
+	--kufs-ls-muted: #6b7280;
+	--kufs-ls-border: #d1d5db;
+	--kufs-ls-accent: #1d4ed8;
+	--kufs-ls-hover: #f3f4f6;
+	--kufs-ls-radius: 6px;
+	position: relative;
+	width: 100%;
+	max-width: 100%;
+	font-family: inherit;
+	color: var(--kufs-ls-text);
+}
+
+.kufs-ls *,
+.kufs-ls *::before,
+.kufs-ls *::after {
+	box-sizing: border-box;
+}
+
+.kufs-ls__panel {
+	position: relative;
+	width: 100%;
+}
+
+.kufs-ls__panel[hidden] {
+	display: none;
+}
+
+/* The bar matches the admin live preview: a rounded pill with the search icon inside and no button. */
+.kufs-ls .kufs-ls__form {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	height: 46px;
+	margin: 0;
+	padding: 0 16px;
+	border: 1px solid var(--kufs-ls-text);
+	border-radius: 999px;
+	background: var(--kufs-ls-bg);
+	transition: box-shadow 120ms ease;
+}
+
+.kufs-ls .kufs-ls__form:focus-within {
+	box-shadow: 0 0 0 1px var(--kufs-ls-text);
+}
+
+.kufs-ls__icon {
+	display: flex;
+	flex: 0 0 auto;
+	color: var(--kufs-ls-muted);
+	pointer-events: none;
+}
+
+.kufs-ls__form:focus-within .kufs-ls__icon {
+	color: var(--kufs-ls-text);
+}
+
+/* Some themes draw their own search icon over search forms (e.g. Storefront's header). */
+.kufs-ls .kufs-ls__form::before,
+.kufs-ls .kufs-ls__form::after {
+	content: none !important;
+	display: none !important;
+}
+
+/* Themes style search inputs heavily (background, inset shadow, padding); the pill owns those.
+   The doubled class outranks selectors like ".site-search .widget_product_search input[type=search]". */
+.kufs-ls.kufs-ls .kufs-ls__form .kufs-ls__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 100%;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--kufs-ls-text);
+	font: inherit;
+	font-size: 16px; /* Below 16px, iOS zooms the page on focus. */
+	line-height: normal;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.kufs-ls.kufs-ls .kufs-ls__form .kufs-ls__input:focus {
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--kufs-ls-text);
+	outline: 0;
+}
+
+.kufs-ls.kufs-ls .kufs-ls__form .kufs-ls__input::placeholder {
+	color: var(--kufs-ls-muted);
+	opacity: 1;
+}
+
+/* Hides the browser's own clear (x) button inside search inputs. */
+.kufs-ls .kufs-ls__input::-webkit-search-cancel-button {
+	-webkit-appearance: none;
+}
+
+/* Spinner shown at the end of the bar while results load. */
+.kufs-ls__spinner {
+	display: none;
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--kufs-ls-border);
+	border-top-color: var(--kufs-ls-text);
+	border-radius: 50%;
+	animation: kufs-ls-spin 0.7s linear infinite;
+}
+
+.kufs-ls.is-loading .kufs-ls__spinner {
+	display: block;
+}
+
+@keyframes kufs-ls-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* The submit button is for screen readers only; Enter submits the form. */
+.kufs-ls .kufs-ls__submit {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+.kufs-ls .kufs-ls__toggle:focus-visible,
+.kufs-ls .kufs-ls__close:focus-visible {
+	outline: 2px solid var(--kufs-ls-accent);
+	outline-offset: 2px;
+}
+
+/* Results dropdown. Its contents are drawn by live-search.js. */
+.kufs-ls__results {
+	position: absolute;
+	top: calc(100% + 6px);
+	left: 0;
+	right: 0;
+	z-index: 9999;
+	/* A box in a narrow header still gets a dropdown wide enough for product rows. */
+	min-width: min(420px, calc(100vw - 32px));
+	max-height: min(70vh, 480px);
+	overflow-y: auto;
+	border: 1px solid #e2e2e2;
+	border-radius: 12px;
+	background: var(--kufs-ls-bg);
+	box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+/* Near the right edge of the screen the dropdown lines up with the box's right side instead. */
+.kufs-ls--drop-left .kufs-ls__results {
+	right: 0;
+	left: auto;
+}
+
+/* While newer results load, the old ones fade a little. */
+.kufs-ls.is-loading .kufs-ls__results .kufs-ls__product {
+	opacity: 0.55;
+	transition: opacity 120ms ease;
+}
+
+/* Placeholder rows shown before the first results arrive. */
+.kufs-ls__skeleton {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	border-bottom: 1px solid var(--kufs-ls-hover);
+}
+
+.kufs-ls__skeleton-thumb,
+.kufs-ls__skeleton-line {
+	border-radius: 4px;
+	background: linear-gradient(90deg, #eef0f3 25%, #f7f8fa 50%, #eef0f3 75%);
+	background-size: 200% 100%;
+	animation: kufs-ls-shimmer 1.2s ease-in-out infinite;
+}
+
+.kufs-ls__skeleton-thumb {
+	flex: 0 0 48px;
+	height: 48px;
+}
+
+.kufs-ls__skeleton-text {
+	display: grid;
+	flex: 1 1 auto;
+	gap: 8px;
+}
+
+.kufs-ls__skeleton-line {
+	height: 10px;
+}
+
+.kufs-ls__skeleton-line:first-child {
+	width: 70%;
+}
+
+.kufs-ls__skeleton-line:last-child {
+	width: 35%;
+}
+
+@keyframes kufs-ls-shimmer {
+	from {
+		background-position: 200% 0;
+	}
+
+	to {
+		background-position: -200% 0;
+	}
+}
+
+.kufs-ls__results[hidden] {
+	display: none;
+}
+
+.kufs-ls__option {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	border-bottom: 1px solid var(--kufs-ls-hover);
+	color: var(--kufs-ls-text);
+	text-decoration: none;
+}
+
+/* Themes often underline links inside page content; result rows are not underlined. */
+.kufs-ls .kufs-ls__results a.kufs-ls__option[role="option"],
+.kufs-ls .kufs-ls__results a.kufs-ls__chip[role="option"] {
+	text-decoration: none;
+}
+
+.kufs-ls .kufs-ls__option:hover,
+.kufs-ls .kufs-ls__option.is-active {
+	background: var(--kufs-ls-hover);
+	color: var(--kufs-ls-text);
+	text-decoration: none;
+}
+
+.kufs-ls__image {
+	flex: 0 0 48px;
+	width: 48px;
+	height: 48px;
+	border-radius: 4px;
+	object-fit: cover;
+	background: var(--kufs-ls-hover);
+}
+
+.kufs-ls__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.kufs-ls__name {
+	overflow: hidden;
+	font-size: 15px;
+	line-height: 1.35;
+	text-overflow: ellipsis;
+}
+
+.kufs-ls__mark {
+	padding: 0;
+	background: none;
+	color: inherit;
+	font-weight: 700;
+}
+
+.kufs-ls__price {
+	flex: 0 0 auto;
+	font-size: 14px;
+	font-weight: 600;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.kufs-ls__price del {
+	margin-right: 4px;
+	color: var(--kufs-ls-muted);
+	font-weight: 400;
+}
+
+.kufs-ls__price ins {
+	background: none;
+	text-decoration: none;
+}
+
+.kufs-ls__option--all,
+.kufs-ls__option--link {
+	justify-content: center;
+	border-bottom: 0;
+	color: var(--kufs-ls-accent);
+	font-weight: 600;
+}
+
+.kufs-ls__count {
+	color: var(--kufs-ls-muted);
+	font-weight: 400;
+}
+
+.kufs-ls__note,
+.kufs-ls__empty {
+	margin: 0;
+	padding: 10px 12px;
+	color: var(--kufs-ls-muted);
+	font-size: 14px;
+}
+
+.kufs-ls__empty {
+	padding: 16px 12px;
+	text-align: center;
+}
+
+/* Empty box: recent searches, and in Pro trending searches, categories and products. */
+.kufs-ls__heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 12px 12px 6px;
+	color: var(--kufs-ls-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.kufs-ls .kufs-ls__clear {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--kufs-ls-accent);
+	font: inherit;
+	letter-spacing: 0;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.kufs-ls__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 0 12px 10px;
+}
+
+.kufs-ls .kufs-ls__chip {
+	display: inline-flex;
+	align-items: center;
+	margin: 0;
+	padding: 5px 12px;
+	border: 1px solid var(--kufs-ls-border);
+	border-radius: 999px;
+	background: var(--kufs-ls-bg);
+	color: var(--kufs-ls-text);
+	font: inherit;
+	font-size: 14px;
+	line-height: 1.3;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.kufs-ls .kufs-ls__chip:hover,
+.kufs-ls .kufs-ls__chip.is-active {
+	border-color: var(--kufs-ls-accent);
+	background: var(--kufs-ls-hover);
+	color: var(--kufs-ls-text);
+	text-decoration: none;
+}
+
+.kufs-ls .kufs-ls__suggest {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--kufs-ls-accent);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kufs-ls__spinner {
+		animation-duration: 1.6s;
+	}
+
+	.kufs-ls__skeleton-thumb,
+	.kufs-ls__skeleton-line {
+		animation: none;
+	}
+}
+/* Icon layout: a button that opens the search bar below it. */
+.kufs-ls--icon,
+.kufs-ls--overlay {
+	width: auto;
+	display: inline-block;
+}
+
+.kufs-ls .kufs-ls__toggle,
+.kufs-ls .kufs-ls__close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--kufs-ls-radius);
+	background: transparent;
+	color: var(--kufs-ls-text);
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.kufs-ls .kufs-ls__toggle:hover,
+.kufs-ls .kufs-ls__close:hover {
+	background: var(--kufs-ls-hover);
+}
+
+.kufs-ls--icon .kufs-ls__panel {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 9999;
+	width: min(420px, calc(100vw - 32px));
+	padding: 8px;
+	border: 1px solid var(--kufs-ls-border);
+	border-radius: var(--kufs-ls-radius);
+	background: var(--kufs-ls-bg);
+	box-shadow: 0 10px 30px rgba(17, 24, 39, 0.12);
+}
+
+.kufs-ls--icon.kufs-ls--open-right .kufs-ls__panel {
+	right: auto;
+	left: 0;
+}
+
+/* The close button sits inside the rounded bar. */
+.kufs-ls .kufs-ls__form .kufs-ls__close {
+	width: 32px;
+	height: 32px;
+	margin-right: -8px;
+	font-size: 22px;
+}
+
+.kufs-ls--icon .kufs-ls__close,
+.kufs-ls--overlay .kufs-ls__close {
+	margin-left: 4px;
+}
+
+/* Overlay layout: a full-screen search. */
+.kufs-ls--overlay .kufs-ls__panel {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	padding: max(16px, 10vh) 16px 16px;
+	background: rgba(255, 255, 255, 0.98);
+}
+
+.kufs-ls--overlay .kufs-ls__form,
+.kufs-ls--overlay .kufs-ls__results {
+	max-width: 720px;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.kufs-ls--overlay .kufs-ls__results {
+	position: static;
+	margin-top: 8px;
+	max-height: calc(100vh - max(16px, 10vh) - 80px);
+}
+
+body.kufs-ls-overlay-open {
+	overflow: hidden;
+}
+
+@media (max-width: 480px) {
+	/* On phones, price and Add to cart move under the product name. */
+	.kufs-ls__product {
+		flex-wrap: wrap;
+		row-gap: 6px;
+	}
+
+	.kufs-ls__product .kufs-ls__body {
+		flex-basis: calc(100% - 60px);
+	}
+
+	.kufs-ls__product .kufs-ls__price {
+		margin-left: 60px;
+	}
+}

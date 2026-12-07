@@ -1,0 +1,21 @@
+{
+    "name": "Beauty skin type",
+    "icons": [
+        {
+            "name": "Combination",
+            "file": "combination.svg"
+        },
+        {
+            "name": "Dry",
+            "file": "dry.svg"
+        },
+        {
+            "name": "Oily",
+            "file": "oily.svg"
+        },
+        {
+            "name": "Sensitive",
+            "file": "sensitive.svg"
+        }
+    ]
+}

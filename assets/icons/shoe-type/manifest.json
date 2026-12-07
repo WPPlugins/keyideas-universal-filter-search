@@ -1,0 +1,25 @@
+{
+    "name": "Shoe type",
+    "icons": [
+        {
+            "name": "Boots",
+            "file": "boots.svg"
+        },
+        {
+            "name": "Formal",
+            "file": "formal.svg"
+        },
+        {
+            "name": "Running",
+            "file": "running.svg"
+        },
+        {
+            "name": "Sandals",
+            "file": "sandals.svg"
+        },
+        {
+            "name": "Sneakers",
+            "file": "sneakers.svg"
+        }
+    ]
+}

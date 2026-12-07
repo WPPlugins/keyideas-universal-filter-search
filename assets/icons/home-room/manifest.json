@@ -1,0 +1,21 @@
+{
+    "name": "Home room",
+    "icons": [
+        {
+            "name": "Bedroom",
+            "file": "bedroom.svg"
+        },
+        {
+            "name": "Kitchen",
+            "file": "kitchen.svg"
+        },
+        {
+            "name": "Living Room",
+            "file": "living-room.svg"
+        },
+        {
+            "name": "Office",
+            "file": "office.svg"
+        }
+    ]
+}
